@@ -1,0 +1,6 @@
+.pnpm-store/
+.next/
+node_modules/
+.figma/
+*.fig
+*.tsbuildinfo

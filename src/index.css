@@ -1,0 +1,4 @@
+﻿@import 'tailwindcss';
+@import '../app/globals.css';
+@import '../app/campaign.css';
+@import '../app/palette.css';

@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="630" height="740" viewBox="0 0 630 740" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Scent trail sculpture">
+<path id="Vector" d="M325 560C456.444 560 563 453.444 563 322C563 190.556 456.444 84 325 84C193.556 84 87 190.556 87 322C87 453.444 193.556 560 325 560Z" fill="url(#paint0_radial_0_4)"/>
+<path id="Vector_2" d="M450 373C535.604 373 605 303.604 605 218C605 132.396 535.604 63 450 63C364.396 63 295 132.396 295 218C295 303.604 364.396 373 450 373Z" fill="url(#paint1_radial_0_4)"/>
+<g id="Vector_3" filter="url(#filter0_f_0_4)">
+<path d="M260 595C375.98 595 470 543.513 470 480C470 416.487 375.98 365 260 365C144.02 365 50 416.487 50 480C50 543.513 144.02 595 260 595Z" fill="#D8B46A" fill-opacity="0.13"/>
+</g>
+<path id="Vector_4" d="M84 562C202 428 272 194 520 112" stroke="#D8B46A" stroke-opacity="0.52" stroke-width="2"/>
+<path id="Vector_5" d="M122 615C260 510 330 282 555 192" stroke="#F4EFE6" stroke-opacity="0.18"/>
+<path id="Vector_6" d="M325 454C397.902 454 457 394.902 457 322C457 249.098 397.902 190 325 190C252.098 190 193 249.098 193 322C193 394.902 252.098 454 325 454Z" stroke="#F4EFE6" stroke-opacity="0.22"/>
+<path id="Vector_7" d="M325 404C370.287 404 407 367.287 407 322C407 276.713 370.287 240 325 240C279.713 240 243 276.713 243 322C243 367.287 279.713 404 325 404Z" fill="#F4EFE6" fill-opacity="0.06" stroke="#D8B46A" stroke-opacity="0.55"/>
+</g>
+<defs>
+<filter id="filter0_f_0_4" x="14" y="329" width="492" height="302" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="18" result="effect1_foregroundBlur_0_4"/>
+</filter>
+<radialGradient id="paint0_radial_0_4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(325 322) scale(238)">
+<stop stop-color="#E0C681" stop-opacity="0.95"/>
+<stop offset="0.34" stop-color="#934D55" stop-opacity="0.7"/>
+<stop offset="1" stop-color="#2B121F" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint1_radial_0_4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(450 218) scale(155)">
+<stop stop-color="#F4EFE6" stop-opacity="0.85"/>
+<stop offset="0.25" stop-color="#5E1F33" stop-opacity="0.65"/>
+<stop offset="1" stop-color="#0B0B0E" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

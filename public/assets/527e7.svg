@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="330" height="62" viewBox="0 0 330 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Bottle shadow" cx="165" cy="31" rx="165" ry="31" fill="url(#paint0_radial_0_37)"/>
+<defs>
+<radialGradient id="paint0_radial_0_37" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(165 31) scale(330 62)">
+<stop stop-opacity="0.72"/>
+<stop offset="1" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
