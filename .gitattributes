@@ -144,3 +144,12 @@
 *.stl                filter=lfs diff=lfs merge=lfs -text
 *.nc                 filter=lfs diff=lfs merge=lfs -text
 *.mat                filter=lfs diff=lfs merge=lfs -text
+
+# Keep deployable storefront images in Git so a checkout contains the image bytes.
+public/assets/**/*.png -filter -diff -merge -text
+public/assets/**/*.jpg -filter -diff -merge -text
+public/assets/**/*.jpeg -filter -diff -merge -text
+public/assets/**/*.webp -filter -diff -merge -text
+public/assets/**/*.gif -filter -diff -merge -text
+public/assets/**/*.avif -filter -diff -merge -text
+public/assets/**/*.ico -filter -diff -merge -text

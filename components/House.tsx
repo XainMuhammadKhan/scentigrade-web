@@ -23,7 +23,6 @@ function SearchIcon() {
 export function House({ children, overlay = false }: { children: (add: (item: Product) => void) => ReactNode; overlay?: boolean }) {
   const offers = useCurrentOffers()
   const messages = ['Complimentary delivery on orders over $120', ...offers.map(p => p.name + ' — save $' + (p.oldPrice! - p.price))]
-  const [notice, setNotice] = useState(true)
   const [panel, setPanel] = useState<Panel | null>(null)
   const [query, setQuery] = useState('')
   const [bag, setBag] = useState<Product[]>([])
@@ -47,7 +46,7 @@ export function House({ children, overlay = false }: { children: (add: (item: Pr
   function close() { dialog.current?.close(); setPanel(null); setQuery('') }
   const results = products.filter(p => [p.name,p.category,...p.top,...p.heart,...p.base].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
   return <MotionConfig reducedMotion="user">
-    {notice && <div className="notice">
+    <div className="notice">
       <div className="notice-window">
         <div className="notice-track">
           {[0, 1].map(copy => <div key={copy} className="notice-group" aria-hidden={copy === 1}>
@@ -55,7 +54,7 @@ export function House({ children, overlay = false }: { children: (add: (item: Pr
           </div>)}
         </div>
       </div>
-      <button aria-label="Dismiss announcement" onClick={() => setNotice(false)}>×</button></div>}
+    </div>
     <div className="page-frame">
       <header className={overlay ? 'mast overlay' : 'mast'}>
         <button className="menu-toggle" aria-haspopup="dialog" aria-expanded={panel === 'Menu'} onClick={() => setPanel('Menu')}><MenuMark/>Menu</button>
