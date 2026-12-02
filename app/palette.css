@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --ink: #13110e;
   --graphite: #191713;
   --gold: #e1bc78;
@@ -353,3 +353,20 @@ html::-webkit-scrollbar { display:none }
 @media(prefers-reduced-motion:reduce) {
   .bottle-slice,.note-interior { transition:none }
 }
+
+.fragrance-finder h2 { font:400 clamp(34px,5vw,48px)/1.1 Georgia,serif; letter-spacing:-.045em; margin-bottom:18px }
+.fragrance-finder h2 em { color:var(--gold) }
+.finder-count { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:22px 0 12px; font:13px var(--mono); color:#dfceaf }
+.finder-browse { display:flex; flex-wrap:wrap; gap:0 12px; margin:20px 0 12px; border-bottom:1px solid var(--gold-line) }
+.finder-options,.finder-active { display:flex; flex-wrap:wrap; align-content:flex-start; gap:7px }
+.finder-options { max-height:180px; overflow:auto; padding:5px }
+.finder-active { margin-top:12px }
+:root body .fragrance-finder button { background:#211c16; color:#ead6af; box-shadow:none; border-color:#6c5739; padding:7px 12px; font-size:14px; line-height:1.25; font-family:inherit }
+:root body .finder-browse button { padding:0 2px; min-height:44px; background:transparent; color:#d6cbb9; border:0; border-bottom:2px solid transparent; border-radius:0; box-shadow:none }
+:root body .finder-browse button:hover { color:#fff4dc }
+:root body .finder-browse button[aria-pressed=true] { color:var(--gold); border-bottom-color:currentColor }
+:root body .finder-options button[aria-pressed=true] { background:var(--gilt); color:#211c16 }
+:root body .finder-count button { padding:5px 0; border:0; background:none; text-decoration:underline; color:var(--gold) }
+.fragrance-finder .search-list img { height:48px; width:34px; object-fit:contain }
+.finder-name { flex:1; font:21px Georgia,serif }
+.finder-name small { display:block; margin-top:5px; color:#d3c7af }

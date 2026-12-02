@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { MotionConfig } from 'framer-motion'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { FragranceSearch } from './FragranceSearch'
 import { useCurrentOffers } from '../lib/useCurrentOffers'
 import { products, type Product } from '../lib/products'
 
@@ -24,7 +25,6 @@ export function House({ children, overlay = false }: { children: (add: (item: Pr
   const offers = useCurrentOffers()
   const messages = ['Complimentary delivery on orders over $120', ...offers.map(p => p.name + ' — save $' + (p.oldPrice! - p.price))]
   const [panel, setPanel] = useState<Panel | null>(null)
-  const [query, setQuery] = useState('')
   const [bag, setBag] = useState<Product[]>([])
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
@@ -43,8 +43,7 @@ export function House({ children, overlay = false }: { children: (add: (item: Pr
     setBag(items)
     try { localStorage.setItem('scentigrade-bag', JSON.stringify(items.map(i => i.slug))) } catch {}
   }
-  function close() { dialog.current?.close(); setPanel(null); setQuery('') }
-  const results = products.filter(p => [p.name,p.category,...p.top,...p.heart,...p.base].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+  function close() { dialog.current?.close(); setPanel(null) }
   return <MotionConfig reducedMotion="user">
     <div className="notice">
       <div className="notice-window">
@@ -67,7 +66,7 @@ export function House({ children, overlay = false }: { children: (add: (item: Pr
     {panel && <dialog ref={dialog} onCancel={close} onClick={e => { if(e.target===dialog.current) close() }} className={'panel panel-'+panel.toLowerCase()} aria-label={panel}>
       <div className="panel-body"><div className="panel-head"><span>{panel === 'Bag' ? 'Shopping bag ('+bag.length+')' : panel}</span><button aria-label={'Close '+panel} onClick={close}>{panel === 'Menu' ? <MenuMark open/> : '×'}</button></div>
       {panel === 'Menu' && <nav className="menu-links">{routes.map(([name,url]) => <a href={url} key={name} onClick={close}>{name}</a>)}</nav>}
-      {panel === 'Search' && <><input autoFocus aria-label="Search by fragrance or note" placeholder="Search by fragrance or note" value={query} onChange={e => setQuery(e.target.value)}/><div className="search-list">{results.map(p => <Link key={p.slug} href={'/products/'+p.slug} onClick={close}>{p.name}<small>${p.price}</small></Link>)}{!results.length && <p>No fragrances match your search.</p>}</div></>}
+      {panel === 'Search' && <FragranceSearch onChoose={close}/>}
       {panel === 'Bag' && <>{bag.length ? <>{bag.map((p,i) => <div className="bag-row" key={i}><img src={p.image} alt=""/><div>{p.name}<small>{p.size} · ${p.price}</small></div><button className="text-link" onClick={() => save(bag.filter((_,j) => i!==j))}>Remove</button></div>)}<p className="subtotal">Subtotal <b>${bag.reduce((n,p) => n+p.price,0)}</b></p></> : <p>Your bag is empty.</p>}<a className="solid" href="/#collection" onClick={close}>Continue shopping</a></>}
       </div></dialog>}
   </MotionConfig>
