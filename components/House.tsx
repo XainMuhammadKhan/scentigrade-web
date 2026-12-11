@@ -21,7 +21,7 @@ function SearchIcon() {
   return <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8" cy="8" r="5.8"/><path d="m12.5 12.5 5 5"/></svg>
 }
 
-export function House({ children, overlay = false }: { children: (add: (item: Product) => void) => ReactNode; overlay?: boolean }) {
+export function House({ children, overlay = false }: { children: (add: (item: Product, quantity?: number) => void) => ReactNode; overlay?: boolean }) {
   const offers = useCurrentOffers()
   const messages = ['Complimentary delivery on orders over $120', ...offers.map(p => p.name + ' — save $' + (p.oldPrice! - p.price))]
   const [panel, setPanel] = useState<Panel | null>(null)
@@ -60,7 +60,7 @@ export function House({ children, overlay = false }: { children: (add: (item: Pr
         <Link className="logo" href="/" aria-label="Scentigrade° home">Scentigrade°</Link>
         <div className="mast-tools"><button aria-label="Search fragrances" onClick={() => setPanel('Search')}><SearchIcon/></button><button onClick={() => setPanel('Bag')}>Bag ({bag.length})</button></div>
       </header>
-      <main>{children(item => { save([...bag, item]); setPanel('Bag') })}</main>
+      <main>{children((item, quantity = 1) => { save([...bag, ...Array<Product>(quantity).fill(item)]); setPanel('Bag') })}</main>
     </div>
     <footer><Link className="logo" href="/">Scentigrade°</Link><nav>{routes.map(([name,url]) => <a key={name} href={url}>{name}</a>)}</nav><small>© 2026 Scentigrade°</small></footer>
     {panel && <dialog ref={dialog} onCancel={close} onClick={e => { if(e.target===dialog.current) close() }} className={'panel panel-'+panel.toLowerCase()} aria-label={panel}>
