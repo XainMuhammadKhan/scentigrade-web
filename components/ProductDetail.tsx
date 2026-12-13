@@ -6,9 +6,12 @@ import { ProductGallery } from './ProductGallery'
 import { products, type Product } from '../lib/products'
 import { BottleNotes } from './BottleNotes'
 import { House } from './House'
+import { useWishlist } from '../lib/store'
 
 export default function ProductDetail({product:p}:{product:Product}) {
   const [quantity, setQuantity] = useState(1)
+  const wishlist = useWishlist()
+  const saved = wishlist.has(p.slug)
   return <House>{add => <>
     <section className="detail">
       <ProductGallery key={p.slug} product={p}/>
@@ -25,6 +28,9 @@ export default function ProductDetail({product:p}:{product:Product}) {
             <button type="button" aria-label="Increase quantity" onClick={() => setQuantity(q => q + 1)}>+</button>
           </div>
           <button className="solid" onClick={() => add(p, quantity)}>Add to bag</button>
+          <button type="button" className="wishlist-pdp-btn" aria-pressed={saved} onClick={() => wishlist.toggle(p.slug)}>
+            {saved ? '♥ Saved' : '♡ Wishlist'}
+          </button>
         </div>
       </div>
     </section>

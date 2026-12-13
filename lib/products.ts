@@ -6,6 +6,12 @@ export type Product = {
   occasions: string[]
   seasons: string[]
   category: string
+  gender: 'Men' | 'Women' | 'Unisex'
+  type: 'Extrait de Parfum' | 'Concentrated Perfume Oil' | 'Body Mist' | 'All-Over Spray'
+  family: 'Amber' | 'Floral' | 'Woody' | 'Oud'
+  isBestSeller?: boolean
+  isNewArrival?: boolean
+  isGiftSet?: boolean
   strapline: string
   description: string
   price: number
@@ -23,6 +29,7 @@ export type Product = {
 export const products: Product[] = [
   {
     slug: 'velvet-ember', id: '07', name: 'Velvet Ember', category: 'Oriental Fragrance',
+    gender: 'Unisex', type: 'Extrait de Parfum', family: 'Amber', isBestSeller: true, isNewArrival: true, isGiftSet: true,
     profile: ['Warm', 'Spicy', 'Amber'], occasions: ['Evening out', 'Celebration'], seasons: ['Autumn', 'Winter'],
     strapline: 'A slow-burning composition of rose, saffron and oud.',
     description: 'Velvet Ember opens with radiant saffron and pink pepper before revealing smoked rose and orris. As it settles, amber woods, benzoin and soft musk leave a warm, memorable trail.',
@@ -31,6 +38,7 @@ export const products: Product[] = [
   },
   {
     slug: 'neroli-veil', id: '12', name: 'Neroli Veil', category: 'Floral Fragrance',
+    gender: 'Women', type: 'Extrait de Parfum', family: 'Floral', isBestSeller: true, isNewArrival: true, isGiftSet: true,
     profile: ['Fresh', 'Citrus', 'Floral'], occasions: ['Everyday', 'Brunch'], seasons: ['Spring', 'Summer'],
     strapline: 'A weightless veil of citrus, tea and warm skin.',
     description: 'Neroli Veil balances sparkling citrus with white tea and orange blossom. Blonde woods and cashmere musk give the fragrance a quiet warmth that stays close to the skin.',
@@ -39,6 +47,7 @@ export const products: Product[] = [
   },
   {
     slug: 'moss-after-rain', id: '19', name: 'Moss After Rain', category: 'Woody Fragrance',
+    gender: 'Men', type: 'Extrait de Parfum', family: 'Woody', isNewArrival: true,
     profile: ['Green', 'Earthy', 'Woody'], occasions: ['Everyday', 'Outdoors'], seasons: ['Spring', 'Autumn'],
     strapline: 'Green earth and mineral air after a summer storm.',
     description: 'Crushed fig leaf and rainwater open into a green heart of moss and violet. Vetiver, cedar and mineral amber create a cool, earthy finish.',
@@ -47,6 +56,7 @@ export const products: Product[] = [
   },
   {
     slug: 'nocturne-oud', id: '23', name: 'Nocturne Oud', category: 'Private Oud',
+    gender: 'Men', type: 'Extrait de Parfum', family: 'Oud', isBestSeller: true, isGiftSet: true,
     profile: ['Smoky', 'Leathery', 'Woody'], occasions: ['Evening out', 'Formal'], seasons: ['Autumn', 'Winter'],
     strapline: 'Oud, leather and dark rose in perfect balance.',
     description: 'An enveloping composition built around aged oud. Black rose and saffron soften its depth while leather, amber and patchouli lend polished warmth.',

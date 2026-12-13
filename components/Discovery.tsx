@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import Link from 'next/link'
 import { EngravedCorners } from './EngravedCorners'
@@ -7,6 +7,7 @@ import { filmEase, FragranceTitle } from './CampaignMotion'
 import { useCurrentOffers } from "../lib/useCurrentOffers"
 import { useRef, useState } from 'react'
 import { products, type Product } from '../lib/products'
+import { useWishlist } from '../lib/store'
 
 const artwork: Record<string, {image: string; alt: string}> = {
   'velvet-ember': { image: 'hero', alt: 'A ruby perfume bottle framed by desert stone and drifting oud smoke' },
@@ -89,20 +90,27 @@ const familyBySlug: Record<string,string> = { 'velvet-ember':'Amber','neroli-vei
 export function FragranceCollection({ add }: { add: (product: Product) => void }) {
   const [family,setFamily] = useState('All scents')
   const reduced = useReducedMotion()
+  const wishlist = useWishlist()
   const matches = products.filter(item => family === 'All scents' || familyBySlug[item.slug] === family)
   return <section id="collection" className="collection inset">
     <div className="section-title"><h2>The fragrance collection</h2>
       <div className="family-filter" role="group" aria-label="Filter by scent family">{families.map(f => <button key={f} aria-pressed={family===f} onClick={() => setFamily(f)}>{f}</button>)}</div>
     </div>
-    <div className="grid fragrance-grid"><AnimatePresence mode="popLayout">{matches.map((p,index) =>
-      <motion.article layout={!reduced} key={p.slug} className="card"
+    <div className="grid fragrance-grid"><AnimatePresence mode="popLayout">{matches.map((p,index) => {
+      const saved = wishlist.has(p.slug)
+      return <motion.article layout={!reduced} key={p.slug} className="card"
         initial={reduced ? false : { opacity: .25, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .08 }}
         exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .32, delay: reduced ? 0 : index * .045, layout: { duration: .45, ease: filmEase } }}>
-      <Link href={'/products/'+p.slug}><div className={'bottle '+p.tone}><img loading="lazy" src={p.image} alt={p.name+' perfume bottle'}/></div><div className="card-title"><h3>{p.name}</h3><span>${p.price}</span></div></Link>
+      <div className="card-media-wrap">
+        <Link href={'/products/'+p.slug}><div className={'bottle '+p.tone}><img loading="lazy" src={p.image} alt={p.name+' perfume bottle'}/></div></Link>
+        <button type="button" className={'wishlist-heart' + (saved ? ' is-saved' : '')} aria-label={saved ? 'Remove '+p.name+' from wishlist' : 'Save '+p.name+' to wishlist'} aria-pressed={saved} onClick={() => wishlist.toggle(p.slug)}>{saved ? '♥' : '♡'}</button>
+      </div>
+      <Link href={'/products/'+p.slug}><div className="card-title"><h3>{p.name}</h3><span>${p.price}</span></div></Link>
       <p>{p.top[0]} · {p.heart[0]} · {p.base[0]}</p>
       <button className="text-link quick-add" onClick={() => add(p)} aria-label={'Add '+p.name+' to bag'}>Add to bag +</button>
-    </motion.article>)}</AnimatePresence></div>
+    </motion.article>
+    })}</AnimatePresence></div>
   </section>
 }
 
