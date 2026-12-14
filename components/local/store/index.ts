@@ -1,0 +1,6 @@
+export { WishlistPage } from './WishlistPage'
+export { TrackOrderPage } from './TrackOrderPage'
+export { StoreLocatorPage } from './StoreLocatorPage'
+export { AboutPage } from './AboutPage'
+export { SpotAFakePage } from './SpotAFakePage'
+export { ContactPage } from './ContactPage'

@@ -1,0 +1,5 @@
+export { PolicyLayout } from './PolicyLayout'
+export { ShippingPolicyPage } from './ShippingPolicyPage'
+export { ReturnPolicyPage } from './ReturnPolicyPage'
+export { PrivacyPolicyPage } from './PrivacyPolicyPage'
+export { TermsPage } from './TermsPage'
