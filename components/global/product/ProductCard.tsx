@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { Product } from '../../../lib/products'
+import { Tilt3DCard } from '../motion'
 import { WishlistButton } from './WishlistButton'
 
 type ProductCardProps = {
@@ -24,14 +25,14 @@ export function ProductCard({
 }: ProductCardProps) {
   return (
     <>
-      <div className="card-media-wrap">
+      <Tilt3DCard className="card-media-wrap" maxTilt={14}>
         <Link href={`/products/${p.slug}`}>
           <div className={`bottle ${p.tone}`}>
             <img loading="lazy" src={p.image} alt={`${p.name} perfume bottle`} />
           </div>
         </Link>
         {showWishlist && <WishlistButton slug={p.slug} productName={p.name} />}
-      </div>
+      </Tilt3DCard>
 
       <Link href={`/products/${p.slug}`}>
         <div className="card-title">

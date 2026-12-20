@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { products, type Product } from '../../../lib/products'
 import { useAuth, useWishlist } from '../../../lib/store'
 import { BagDrawer, MobileMenuDrawer, SearchDrawer } from '../drawers'
+import { ScrollProgress } from '../motion'
 import { AnnouncementBar } from './AnnouncementBar'
 import { Footer } from './Footer'
 import { Navbar } from './Navbar'
@@ -52,6 +53,7 @@ export function House({
 
   return (
     <MotionConfig reducedMotion="user">
+      <ScrollProgress />
       <AnnouncementBar />
 
       <div className="page-frame">

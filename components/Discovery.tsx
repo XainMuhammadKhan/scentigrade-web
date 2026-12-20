@@ -74,7 +74,21 @@ export function CampaignPlayer() {
       </div>
       <div className="note-hotspot">
         <button aria-expanded={open} aria-controls="hero-profile" className="hotspot-trigger" onClick={() => setOpen(!open)}><span>{open ? '−' : '+'}</span> Scent profile</button>
-        {open && <div id="hero-profile" className="hotspot-panel"><NoteExplorer product={product}/></div>}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              id="hero-profile"
+              className="hotspot-panel"
+              initial={reduced ? false : { opacity: 0, y: 12, scale: 0.94, rotateX: -12 }}
+              animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+              exit={reduced ? undefined : { opacity: 0, y: 8, scale: 0.95 }}
+              transition={{ duration: reduced ? 0 : 0.26, ease: filmEase }}
+              style={{ transformPerspective: 700, transformOrigin: 'bottom right' }}
+            >
+              <NoteExplorer product={product}/>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
     <div className="campaign-selector" role="group" aria-label="Choose a featured fragrance">
